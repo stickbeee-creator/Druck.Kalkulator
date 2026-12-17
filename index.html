@@ -191,8 +191,8 @@ function render(){
 }
 function tab(t){active=t;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("active",e.dataset.tab===t));document.querySelectorAll(".method-panel").forEach(e=>e.classList.toggle("active",e.id==="panel-"+t));render();}
 document.querySelectorAll(".tab").forEach(e=>e.addEventListener("click",()=>tab(e.dataset.tab)));
-document.addEventListener("input",e=>{if(e.target.matches("[data-save]")){if(e.target.id==="setting-hourly"&&n("setting-hourly")<50)e.target.value=50;save();render();}});
-document.addEventListener("change",e=>{if(e.target.matches("[data-save]")){save();render();}});
+document.addEventListener("input",e=>{if(e.target.matches("[data-save]")){save();render();}});
+document.addEventListener("change",e=>{if(e.target.matches("[data-save]")){if(e.target.id==="setting-hourly"&&n("setting-hourly")<50)e.target.value=50;save();render();}});
 $("reset-button").addEventListener("click",()=>{try{localStorage.removeItem(KEY);}catch(e){}location.reload();});
 restore();render();
 </script>
