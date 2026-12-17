@@ -211,7 +211,8 @@ function show(){
  if(r.stick){
   rows=[["Einrichtung (einmalig)",eur(r.setup)],["Handling ("+r.qty+" × 3,00 €)",eur(r.handling)],["Stichleistung ("+r.qty+" × "+eur(r.stitchEach)+")",eur(r.stitchTotal)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
  }else{
-  rows=[["Material-Einkauf netto",eur(r.material)],["Materialaufschlag ("+num("setting-markup")+" %)",eur(r.markup)],["Veredelungspauschale",eur(r.flat)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
+  const baseLabel=active==="flex"?"DTF-Grundpreis inkl. Farbaufschlag":active==="mso"?"DTF-Grundpreis inkl. MSO-Optionen":"Material-Einkauf netto";
+  rows=[[baseLabel,eur(r.material)],["Materialaufschlag ("+num("setting-markup")+" %)",eur(r.markup)],["Veredelungspauschale",eur(r.flat)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
  }
  let html='<div class="total"><div class="label">Verkaufspreis brutto</div><strong>'+eur(r.gross)+'</strong><small>'+eur(r.grossEach)+' brutto je Stück</small></div><div class="breakdown">';
  rows.forEach(row=>html+='<div class="line"><span>'+row[0]+'</span><strong>'+row[1]+'</strong></div>');
