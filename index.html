@@ -173,7 +173,7 @@ function calcDtf(){
  if(!estimate)return {error:"Die DTF-Preistabelle reicht bis 200 Transfers. Für größere Mengen bitte die Menge aufteilen oder vorab separat kalkulieren."};
  let warning="Einkaufsschätzung aus deiner Transfertpress-DTF-PDF; Rabatte und Versandkosten sind nicht enthalten.";
  if(estimate.interpolated)warning+=" Zwischenmengen werden linear zwischen den Tabellenstaffeln geschätzt.";
- return result(estimate.total,0,q,warning);
+ return result(estimate.total,2*q,q,warning);
 }
 function calcMso(){
  const q=count("mso-qty"),type=$("mso-type").value,paper=type==="paper";
@@ -185,7 +185,7 @@ function calcMso(){
  const optionCost=estimate.total*percentages/100;
  const fileCost=$("mso-file").checked?9.5:0;
  const material=estimate.total+optionCost+fileCost;
- const flat=0;
+ const flat=2*q;
  let warning="Einheitliche DTF-Preisgrundlage; die gewählten MSO-Zusatzoptionen werden zusätzlich berechnet. Die DTF-Preistabelle dient als interne Kalkulationsbasis.";
  if(estimate.interpolated)warning+=" Zwischenmengen werden linear geschätzt.";
  return result(material,flat,q,warning);
@@ -196,7 +196,7 @@ function calcFlex(){
  if(!estimate)return {error:"Die DTF-Preisgrundlage reicht bis 200 Transfers. Bitte die Menge aufteilen oder separat kalkulieren."};
  const colorSurcharge=estimate.total*(colors*0.20);
  const material=estimate.total+colorSurcharge;
- const flat=0;
+ const flat=2*q;
  let warning="Einheitliche DTF-Preisgrundlage für "+$("flex-size").value+" und "+q+" Stück. Farbaufpreis: "+colors+" × 20 % = "+(colors*20)+" % auf den DTF-Grundpreis. Kein separater Folien-/Materialbogenpreis.";
  if(estimate.interpolated)warning+=" Zwischenmengen werden linear geschätzt.";
  return result(material,flat,q,warning);
