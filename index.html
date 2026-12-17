@@ -69,12 +69,14 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 </div>
 
 <div class="method-panel" id="panel-flex">
-<h2>Klassischer Flextransfer</h2><p class="sub">Geplottete Flexfolie, kein bedruckbarer Flex. Materialbogen 100 × 45 cm: 10,00 € Standard oder 15,00 € Sonderfarbe / Reflex.</p>
+<h2>Klassischer Flextransfer</h2><p class="sub">Geplottete Flexfolie, kein bedruckbarer Flex. Kalkulation nach DIN-Motivgröße, Stückzahl und Farbanzahl. Materialbogen 100 × 45 cm.</p>
 <div class="form-grid">
+<div class="field"><label for="flex-size">Motivgröße (DIN)</label><select id="flex-size" data-save><option value="A8">A8 · 5,2 × 7,4 cm</option><option value="A7" selected>A7 · 7,4 × 10,5 cm</option><option value="A6">A6 · 10,5 × 14,8 cm</option><option value="A5">A5 · 14,8 × 21 cm</option><option value="A4">A4 · 21 × 29,7 cm</option><option value="A3">A3 · 29,7 × 42 cm</option><option value="A2">A2 · 42 × 59,4 cm</option></select></div>
 <div class="field"><label for="flex-qty">Stückzahl Textilien</label><input id="flex-qty" data-save type="number" min="1" step="1" value="10"></div>
-<div class="field"><label for="flex-sheets">Verbrauchte Materialbögen (100 × 45 cm)</label><input id="flex-sheets" data-save type="number" min="1" step="1" value="1"></div>
-<div class="field full"><label for="flex-type">Flexfolie</label><select id="flex-type" data-save><option value="10">Standardfarbe · 10,00 € je Bogen</option><option value="15">Sonderfarbe / Reflektor · 15,00 € je Bogen</option></select></div>
+<div class="field"><label for="flex-colors">Farbanzahl je Motiv</label><input id="flex-colors" data-save type="number" min="1" max="10" step="1" value="1"></div>
+<div class="field"><label for="flex-type">Folienart</label><select id="flex-type" data-save><option value="10">Standardfarbe · 10,00 € je Bogen</option><option value="15">Sonderfarbe / Reflektor · 15,00 € je Bogen</option></select></div>
 </div>
+<div class="source">Der Rechner ermittelt, wie viele Motive je 100 × 45 cm-Bogen Platz finden. Für jede zusätzliche Farbe wird eine eigene Folienlage kalkuliert. Verschnitt und Zwischenräume sind in der vereinfachten DIN-Flächenbelegung nicht zusätzlich berücksichtigt.</div>
 </div>
 
 <details class="settings card">
@@ -186,10 +188,15 @@ function calcMso(){
  return result(material,flat,q,warning);
 }
 function calcFlex(){
- const q=count("flex-qty"),sheets=count("flex-sheets"),sheetPrice=Number($("flex-type").value);
- const material=sheets*sheetPrice,flat=q*num("setting-flex-flat");
- let warning="Materialberechnung: "+sheets+" Bogen à 100 × 45 cm × "+eur(sheetPrice)+". Der Materialaufschlag wird zusätzlich berechnet.";
- if(num("setting-flex-flat")===0)warning+=" Die Flex-Pauschale steht auf 0 €.";
+ const q=count("flex-qty"),colors=Math.max(1,Math.floor(num("flex-colors")));
+ const size=$("flex-size").value,price=Number($("flex-type").value);
+ const dims={A8:[5.2,7.4],A7:[7.4,10.5],A6:[10.5,14.8],A5:[14.8,21],A4:[21,29.7],A3:[29.7,42],A2:[42,59.4]};
+ const [w,h]=dims[size];
+ const perSheet=Math.max(Math.floor(100/w)*Math.floor(45/h),Math.floor(100/h)*Math.floor(45/w));
+ const sheetsPerColor=Math.ceil(q/perSheet);
+ const sheets=sheetsPerColor*colors;
+ const material=sheets*price,flat=q*num("setting-flex-flat");
+ const warning="Material: "+size+" · "+q+" Motive · "+colors+" Farbe(n). Kapazität rechnerisch "+perSheet+" Motive je 100 × 45 cm-Bogen; benötigt werden "+sheets+" Bogen à "+eur(price)+". Jede Farbe wird als eigene Folienlage kalkuliert. Verschnitt und Abstände sind nicht eingerechnet.";
  return result(material,flat,q,warning);
 }
 function show(){
