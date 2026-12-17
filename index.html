@@ -37,74 +37,68 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 <div class="layout">
 <section class="card">
 <div class="method-panel active" id="panel-stick">
-<h2>Stickerei</h2><p class="sub">Du gibst nur die gesamte Produktionszeit des Auftrags ein. Rüsten, Sticken, Einspannen und Nacharbeit sind darin bereits enthalten.</p>
+<h2>Stickerei</h2><p class="sub">Festpreis nach Stichzahl: 2,00 € je 1.000 Stiche, mindestens 5,00 € je Motiv. Keine separate Material- oder Zeitberechnung.</p>
 <div class="form-grid">
-<div class="field"><label for="stick-qty">Stückzahl</label><input id="stick-qty" data-save type="number" min="1" step="1" value="10"></div>
-<div class="field"><label for="stick-minutes">Gesamte Produktionszeit (Minuten)</label><input id="stick-minutes" data-save type="number" min="0" step="1" placeholder="z. B. 90"></div>
-<div class="field full"><label for="stick-material">Materialkosten für den gesamten Auftrag netto (€)</label><input id="stick-material" data-save type="number" min="0" step="0.01" value="0"><span class="hint">Zum Beispiel Garn, Vlies und sonstiges Verbrauchsmaterial. Die Arbeitszeit wird separat berechnet.</span></div>
+<div class="field"><label for="stick-qty">Stückzahl / Motive</label><input id="stick-qty" data-save type="number" min="1" step="1" value="10"></div>
+<div class="field"><label for="stick-stitches">Stiche je Motiv</label><input id="stick-stitches" data-save type="number" min="1" step="100" placeholder="z. B. 12.000"></div>
 </div>
 </div>
 
 <div class="method-panel" id="panel-dtf">
-<h2>DTF</h2><p class="sub">Der Lieferanteneinkauf wird automatisch aus deiner Preisliste übernommen. Handling und Pressen stecken in einer festen Pauschale je Textil.</p>
+<h2>DTF</h2><p class="sub">Lieferantenpreis aus deiner DTF-Pro-Logo-Tabelle, 100 % Materialaufschlag und 2,00 € Veredelungspauschale je Textil.</p>
 <div class="form-grid">
 <div class="field"><label for="dtf-size">Transfergröße</label><select id="dtf-size" data-save><option value="A8">A8 · 5,2 × 7,4 cm</option><option value="A7" selected>A7 · 10,5 × 7,4 cm</option><option value="A6">A6 · 10,5 × 14,8 cm</option><option value="A5">A5 · 21 × 14,8 cm</option><option value="A4">A4 · 21 × 29,7 cm</option><option value="A3">A3 · 29,7 × 42 cm</option><option value="A2">A2 · 38 × 55 cm</option></select></div>
 <div class="field"><label for="dtf-qty">Stückzahl</label><input id="dtf-qty" data-save type="number" min="1" max="200" step="1" value="10"></div>
-<div class="field full"><label for="dtf-override">Tatsächlicher Einkauf gesamt netto (optional)</label><input id="dtf-override" data-save type="number" min="0" step="0.01" placeholder="Leer lassen = Lieferantenschätzung"><span class="hint">Bei Sonderrabatten oder abweichendem Einkaufspreis eintragen. Versand gegebenenfalls einrechnen.</span></div>
-</div>
+</div><div class="source">Die Lieferantenschätzung aus deiner PDF enthält keine gewährten Rabatte. Bei Zwischenmengen wird zwischen den Preisstaffeln linear geschätzt. Ein manueller Einkaufspreis wird nicht abgefragt.</div>
 </div>
 
 <div class="method-panel" id="panel-mso">
-<h2>MSO-Drucktransfer</h2><p class="sub">Lieferantenpreis je A3-Bogen, Waschbeständigkeit und optionale Zusatzleistungen. Handling und Pressen werden pauschal je Textil berechnet.</p>
+<h2>MSO-Drucktransfer</h2><p class="sub">Preisberechnung wie DTF nach Motivgröße und Stückzahl. Die MSO-Zusatzoptionen werden auf den Transfer-Grundpreis aufgeschlagen.</p>
 <div class="form-grid">
 <div class="field"><label for="mso-type">MSO-Ausführung</label><select id="mso-type" data-save><option value="paper">MSO Papier</option><option value="polyester">MSO Polyester</option><option value="premium" selected>MSO Premium</option></select></div>
-<div class="field"><label for="mso-sheets">Bestellte A3-Bögen</label><input id="mso-sheets" data-save type="number" min="1" step="1" value="15"></div>
-<div class="field"><label for="mso-qty">Stückzahl Textilien</label><input id="mso-qty" data-save type="number" min="1" step="1" value="10"></div>
+<div class="field"><label for="mso-size">Transfergröße</label><select id="mso-size" data-save><option value="A8">A8 · 5,2 × 7,4 cm</option><option value="A7" selected>A7 · 10,5 × 7,4 cm</option><option value="A6">A6 · 10,5 × 14,8 cm</option><option value="A5">A5 · 21 × 14,8 cm</option><option value="A4">A4 · 21 × 29,7 cm</option><option value="A3">A3 · 29,7 × 42 cm</option><option value="A2">A2 · 38 × 55 cm</option></select></div>
+<div class="field"><label for="mso-qty">Stückzahl</label><input id="mso-qty" data-save type="number" min="1" max="200" step="1" value="10"></div>
 <div class="field"><label for="mso-wash">Waschbeständigkeit</label><select id="mso-wash" data-save><option value="60">60 °C · Standard</option><option value="90">90 °C · +20 %</option></select></div>
 <div class="field full"><label>Zusatzoptionen</label><div class="checks">
 <label class="checkline"><input id="mso-file" data-save type="checkbox"> Dateiüberprüfung · +9,50 €</label>
 <label class="checkline"><input id="mso-subli" data-save type="checkbox"> Subli-Stop · +35 %</label>
 <label class="checkline"><input id="mso-laser" data-save type="checkbox"> Laserschnitt · +7 %</label>
 </div><span class="hint">90 °C, Subli-Stop und Laserschnitt sind laut zugrunde gelegtem Transfertpress-Tarif für Polyester und Premium verfügbar, nicht für MSO Papier.</span></div>
-<div class="field full"><label for="mso-override">Tatsächlicher Einkauf gesamt netto (optional)</label><input id="mso-override" data-save type="number" min="0" step="0.01" placeholder="Ohne ausgewählte Optionen; leer lassen = Katalogpreis"></div>
 </div>
+<div class="source">MSO-Grundpreis wird bewusst wie DTF nach Größe und Menge kalkuliert. Die ausgewählten MSO-Optionen kommen als Lieferantenzuschläge hinzu; anschließend greift der allgemeine Materialaufschlag.</div>
 </div>
 
 <div class="method-panel" id="panel-flex">
-<h2>Klassischer Flextransfer</h2><p class="sub">Einfarbige oder mehrlagige, geplottete Flexfolie – kein bedruckbarer Flex. Materialkosten einmal für den ganzen Auftrag eintragen; die Arbeit steckt in der Stückpauschale.</p>
+<h2>Klassischer Flextransfer</h2><p class="sub">Geplottete Flexfolie, kein bedruckbarer Flex. Materialbogen 100 × 45 cm: 10,00 € Standard oder 15,00 € Sonderfarbe / Reflex.</p>
 <div class="form-grid">
-<div class="field"><label for="flex-qty">Stückzahl</label><input id="flex-qty" data-save type="number" min="1" step="1" value="10"></div>
-<div class="field"><label for="flex-material">Folienmaterial gesamt netto (€)</label><input id="flex-material" data-save type="number" min="0" step="0.01" placeholder="Einkaufswert des verbrauchten Materials"></div>
+<div class="field"><label for="flex-qty">Stückzahl Textilien</label><input id="flex-qty" data-save type="number" min="1" step="1" value="10"></div>
+<div class="field"><label for="flex-sheets">Verbrauchte Materialbögen (100 × 45 cm)</label><input id="flex-sheets" data-save type="number" min="1" step="1" value="1"></div>
+<div class="field full"><label for="flex-type">Flexfolie</label><select id="flex-type" data-save><option value="10">Standardfarbe · 10,00 € je Bogen</option><option value="15">Sonderfarbe / Reflektor · 15,00 € je Bogen</option></select></div>
 </div>
 </div>
 
 <details class="settings card">
 <summary>Preiseinstellungen</summary>
-<p class="sub">Hier werden die Werte einmalig hinterlegt. Danach musst du sie nicht bei jedem Auftrag erneut eingeben.</p>
+<p class="sub">Diese Werte werden einmalig hinterlegt und gelten für alle Aufträge.</p>
 <div class="settings-grid">
-<div class="section-title">Allgemeine Werte</div>
-<div class="field"><label for="setting-hourly">Verrechnungssatz Stickerei (€/Std.)</label><input id="setting-hourly" data-save type="number" min="50" step="1" value="50"></div>
 <div class="field"><label for="setting-markup">Materialaufschlag (%)</label><input id="setting-markup" data-save type="number" min="0" max="500" step="1" value="100"></div>
 <div class="field"><label for="setting-vat">Mehrwertsteuer (%)</label><input id="setting-vat" data-save type="number" min="0" max="100" step="1" value="19"></div>
-<div class="section-title">Pauschale je Textil – inklusive Handling und Pressen</div>
-<div class="field"><label for="setting-dtf-flat">DTF-Pauschale je Textil netto (€)</label><input id="setting-dtf-flat" data-save type="number" min="0" step="0.01" value="0"></div>
-<div class="field"><label for="setting-mso-flat">MSO-Pauschale je Textil netto (€)</label><input id="setting-mso-flat" data-save type="number" min="0" step="0.01" value="0"></div>
-<div class="field"><label for="setting-flex-flat">Flex-Pauschale je Textil netto (€)</label><input id="setting-flex-flat" data-save type="number" min="0" step="0.01" value="0"></div>
+<div class="section-title">Veredelungspauschale je Textil</div>
+<div class="field"><label for="setting-dtf-flat">DTF-Pauschale netto (€)</label><input id="setting-dtf-flat" data-save type="number" min="0" step="0.01" value="2"></div>
+<div class="field"><label for="setting-mso-flat">MSO-Pauschale netto (€)</label><input id="setting-mso-flat" data-save type="number" min="0" step="0.01" value="2"></div>
+<div class="field"><label for="setting-flex-flat">Flex-Pauschale netto (€)</label><input id="setting-flex-flat" data-save type="number" min="0" step="0.01" value="2"></div>
 </div>
-<div class="notice">Der Materialaufschlag beträgt standardmäßig 100 %. Die drei Veredelungspauschalen stehen zunächst auf 0 €, weil dafür noch keine Beträge festgelegt wurden. Bitte in den Preiseinstellungen hinterlegen.</div>
 </details>
 </section>
-
 <aside class="card result" aria-live="polite">
 <div class="result-head"><h2>Ergebnis</h2><span class="status" id="method-status">Stickerei</span></div>
 <div id="result-content"></div>
-<div class="foot">Interne Kalkulation. Die Lieferantenpreise sind Schätz- bzw. Katalogwerte und müssen bei Sonderkonditionen mit der tatsächlichen Bestellung abgeglichen werden.</div>
+<div class="foot">Interne Kalkulation. Die Lieferantenpreise sind anhand deiner DTF-Pro-Logo-Preistabelle modelliert. Mögliche Sonderkonditionen sind nicht berücksichtigt.</div>
 <button type="button" class="secondary" id="reset-button" style="width:100%;margin-top:14px">Eingaben zurücksetzen</button>
 </aside>
 </div>
-<p class="foot">Stick-Bee · 50,00 € Mindest-Verrechnungssatz pro Produktionsstunde bei Stickerei · Materialaufschlag standardmäßig 100 %.</p>
+<p class="foot">Stick-Bee · Materialaufschlag standardmäßig 100 % · Veredelungspauschale DTF / MSO / Flex standardmäßig 2,00 € je Textil.</p>
 </main>
-
 <script>
 "use strict";
 const KEY="stickbee_kalkulator_minimal_v3";
@@ -118,12 +112,6 @@ const DTF={
  A3:[9.57,27.85,50.70,73.56,119.27,233.54,347.81,462.08,690.62,919.16],
  A2:[12.53,42.68,80.36,118.05,193.42,381.84,570.26,758.68,1135.52,1512.36]
 };
-const MSO_Q=[15,21,41,61,100,200,400,700,1000,1500,2500,4000,10000];
-const MSO={
- paper:[5.62,4.22,2.56,2.15,1.82,1.57,1.45,1.33,1.27,1.19,1.03,.98,.93],
- polyester:[7.14,5.36,3.04,2.55,2.16,1.86,1.62,1.49,1.42,1.33,1.15,1.10,1.03],
- premium:[9.69,7.27,4.42,3.71,3.14,2.71,2.35,2.00,1.85,1.64,1.43,1.35,1.28]
-};
 const $=id=>document.getElementById(id);
 const num=id=>Math.max(0,Number($(id).value)||0);
 const count=id=>Math.max(1,Math.floor(num(id)));
@@ -131,87 +119,80 @@ const eur=x=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).fo
 const round=x=>Math.round((x+Number.EPSILON)*100)/100;
 let active="stick";
 function save(){
- const s={};
- document.querySelectorAll("[data-save]").forEach(e=>{
-  if(e.type==="checkbox")s[e.id]=e.checked;else s[e.id]=e.value;
+ const state={};
+ document.querySelectorAll("[data-save]").forEach(el=>{
+  if(el.type==="checkbox")state[el.id]=el.checked;else state[el.id]=el.value;
  });
- try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
 }
 function restore(){
- let s={};try{s=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){}
- document.querySelectorAll("[data-save]").forEach(e=>{
-  if(s[e.id]!==undefined){if(e.type==="checkbox")e.checked=!!s[e.id];else e.value=s[e.id];}
+ let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){}
+ document.querySelectorAll("[data-save]").forEach(el=>{
+  if(state[el.id]!==undefined){if(el.type==="checkbox")el.checked=!!state[el.id];else el.value=state[el.id];}
  });
- if(num("setting-hourly")<50)$("setting-hourly").value=50;
+ if(!$("setting-dtf-flat").value)$("setting-dtf-flat").value=2;
+ if(!$("setting-mso-flat").value)$("setting-mso-flat").value=2;
+ if(!$("setting-flex-flat").value)$("setting-flex-flat").value=2;
 }
-function makeResult(material,work,flat,qty,minutes=0,warning=""){
- const markup=material*num("setting-markup")/100;
- const net=round(material+markup+work+flat);
- const vat=round(net*num("setting-vat")/100);
- const gross=round(net+vat);
- const q=Math.max(1,qty);
- return {material:round(material),markup:round(markup),work:round(work),flat:round(flat),net,vat,gross,netEach:round(net/q),grossEach:round(gross/q),minutes,warning};
-}
-function labour(minutes){return minutes/60*Math.max(50,num("setting-hourly")||50);}
-function dtfPrice(size,q){
- if(q>200)return null;const p=DTF[size];
+function dtfTotal(size,quantity){
+ const prices=DTF[size];if(quantity>200)return null;
  for(let i=0;i<DTF_Q.length;i++){
-  if(q===DTF_Q[i])return {total:p[i],interpolated:false};
-  if(q<DTF_Q[i]){
-   if(i===0)return {total:p[0],interpolated:false};
-   const f=(q-DTF_Q[i-1])/(DTF_Q[i]-DTF_Q[i-1]);
-   return {total:p[i-1]+f*(p[i]-p[i-1]),interpolated:true};
+  if(quantity===DTF_Q[i])return {total:prices[i],interpolated:false};
+  if(quantity<DTF_Q[i]){
+   if(i===0)return {total:prices[0],interpolated:false};
+   const factor=(quantity-DTF_Q[i-1])/(DTF_Q[i]-DTF_Q[i-1]);
+   return {total:prices[i-1]+factor*(prices[i]-prices[i-1]),interpolated:true};
   }
  }
- return {total:p[p.length-1],interpolated:false};
+ return {total:prices[prices.length-1],interpolated:false};
 }
-function msoRate(type,sheets){
- let i=0;for(let k=0;k<MSO_Q.length;k++)if(sheets>=MSO_Q[k])i=k;
- return {rate:MSO[type][i],tier:MSO_Q[i]};
+function result(material,flat,totalQty,warning=""){
+ const markup=material*num("setting-markup")/100;
+ const net=round(material+markup+flat);
+ const vat=round(net*num("setting-vat")/100);
+ const gross=round(net+vat);
+ const q=Math.max(1,totalQty);
+ return {material:round(material),markup:round(markup),flat:round(flat),net,vat,gross,netEach:round(net/q),grossEach:round(gross/q),qty:q,warning};
 }
 function calcStick(){
- const q=count("stick-qty"),minutes=num("stick-minutes"),material=num("stick-material");
- if(minutes<=0)return {error:"Bitte die gesamte Produktionszeit des Auftrags in Minuten eintragen."};
- const work=labour(minutes);
- return makeResult(material,work,0,q,minutes,"Die gesamte Produktionszeit wird mit mindestens 50,00 € pro Stunde berechnet.");
+ const q=count("stick-qty"),stitches=num("stick-stitches");
+ if(stitches<=0)return {error:"Bitte die Stichzahl je Motiv eintragen."};
+ const each=Math.max(5,stitches/1000*2);
+ const total=round(each*q),vat=round(total*num("setting-vat")/100);
+ return {stick:true,each:round(each),qty:q,net:total,vat,gross:round(total+vat),netEach:round(each),grossEach:round(each*(1+num("setting-vat")/100)),warning:"Berechnung: 2,00 € je 1.000 Stiche, mindestens 5,00 € je Motiv. Keine Materialkosten und kein zusätzlicher Materialaufschlag."};
 }
 function calcDtf(){
- const q=count("dtf-qty"),manual=$("dtf-override").value.trim();
- const estimate=manual===""?dtfPrice($("dtf-size").value,q):{total:Number(manual),interpolated:false};
- if(!estimate)return {error:"Die hochgeladene DTF-Preistabelle reicht bis 200 Transfers. Bitte den tatsächlichen Einkaufspreis eintragen."};
- if(manual!==""&&(!Number.isFinite(Number(manual))||Number(manual)<0))return {error:"Bitte einen gültigen Einkaufspreis eintragen."};
- const supplier=estimate.total,flat=q*num("setting-dtf-flat");
- let warning=manual===""?"Einkauf nach deiner Transfertpress-DTF-PDF; Rabatte und Versand sind nicht enthalten.":"Manueller Einkaufspreis verwendet.";
- if(estimate.interpolated)warning+=" Die Menge liegt zwischen Tabellenstaffeln; der Gesamtpreis wurde linear geschätzt.";
- if(num("setting-dtf-flat")===0)warning+=" Die DTF-Pauschale je Textil ist noch nicht hinterlegt.";
- return makeResult(supplier,flat,0,q,0,warning);
+ const q=count("dtf-qty"),estimate=dtfTotal($("dtf-size").value,q);
+ if(!estimate)return {error:"Die DTF-Preistabelle reicht bis 200 Transfers. Für größere Mengen bitte die Menge aufteilen oder vorab separat kalkulieren."};
+ let warning="Einkaufsschätzung aus deiner Transfertpress-DTF-PDF; Rabatte und Versandkosten sind nicht enthalten.";
+ if(estimate.interpolated)warning+=" Zwischenmengen werden linear zwischen den Tabellenstaffeln geschätzt.";
+ if(num("setting-dtf-flat")===0)warning+=" Die DTF-Pauschale steht auf 0 €.";
+ return result(estimate.total,num("setting-dtf-flat")*q,q,warning);
 }
 function calcMso(){
- const q=count("mso-qty"),sheets=count("mso-sheets"),type=$("mso-type").value,paper=type==="paper";
- const manual=$("mso-override").value.trim();
- if(manual!==""&&(!Number.isFinite(Number(manual))||Number(manual)<0))return {error:"Bitte einen gültigen MSO-Einkaufspreis eintragen."};
+ const q=count("mso-qty"),type=$("mso-type").value,paper=type==="paper";
+ const estimate=dtfTotal($("mso-size").value,q);
+ if(!estimate)return {error:"Die DTF-Preisgrundlage reicht bis 200 Transfers. Bitte die Menge aufteilen oder separat kalkulieren."};
  const wash=$("mso-wash").value;
  if(paper&&(wash==="90"||$("mso-subli").checked||$("mso-laser").checked))return {error:"90 °C, Subli-Stop und Laserschnitt sind laut zugrunde gelegtem Transfertpress-Tarif nicht für MSO Papier verfügbar. Bitte Polyester oder Premium auswählen."};
- const rate=msoRate(type,sheets),billable=Math.max(15,sheets);
- const base=manual===""?rate.rate*billable:Number(manual);
- const pct=(wash==="90"?20:0)+($("mso-subli").checked?35:0)+($("mso-laser").checked?7:0);
- const optionCost=base*pct/100;
- const file=$("mso-file").checked?9.5:0;
- const material=base+optionCost+file;
- const flat=q*num("setting-mso-flat");
- let warning=manual===""?"Einkauf nach Transfertpress-Katalogstaffel pro A3-Bogen; Versand und mögliche Sonderkonditionen sind nicht enthalten.":"Manueller Grundpreis verwendet; ausgewählte Optionen werden zusätzlich berechnet.";
- if(sheets<15)warning+=" Mindestbestellmenge 15 A3-Bögen angesetzt.";
- if(num("setting-mso-flat")===0)warning+=" Die MSO-Pauschale je Textil ist noch nicht hinterlegt.";
- return makeResult(material,flat,0,q,0,warning);
+ const percentages=(wash==="90"?20:0)+($("mso-subli").checked?35:0)+($("mso-laser").checked?7:0);
+ const optionCost=estimate.total*percentages/100;
+ const fileCost=$("mso-file").checked?9.5:0;
+ const material=estimate.total+optionCost+fileCost;
+ const flat=num("setting-mso-flat")*q;
+ let warning="MSO-Grundpreis nach derselben Größen- und Mengenstaffel wie DTF kalkuliert; ausgewählte MSO-Optionen zusätzlich. Das ist eine interne Preisregel, kein tatsächlicher MSO-Bogen-Einkaufspreis.";
+ if(estimate.interpolated)warning+=" Zwischenmengen werden linear geschätzt.";
+ if(num("setting-mso-flat")===0)warning+=" Die MSO-Pauschale steht auf 0 €.";
+ return result(material,flat,q,warning);
 }
 function calcFlex(){
- const q=count("flex-qty"),material=num("flex-material"),flat=q*num("setting-flex-flat");
- let warning="";
- if($("flex-material").value.trim()==="")return {error:"Bitte die Materialkosten der verbrauchten Flexfolie für den gesamten Auftrag eintragen."};
- if(num("setting-flex-flat")===0)warning="Die Flex-Pauschale je Textil ist noch nicht hinterlegt.";
- return makeResult(material,flat,0,q,0,warning);
+ const q=count("flex-qty"),sheets=count("flex-sheets"),sheetPrice=Number($("flex-type").value);
+ const material=sheets*sheetPrice,flat=q*num("setting-flex-flat");
+ let warning="Materialberechnung: "+sheets+" Bogen à 100 × 45 cm × "+eur(sheetPrice)+". Der Materialaufschlag wird zusätzlich berechnet.";
+ if(num("setting-flex-flat")===0)warning+=" Die Flex-Pauschale steht auf 0 €.";
+ return result(material,flat,q,warning);
 }
-function render(){
+function show(){
  let r,label;
  if(active==="stick"){r=calcStick();label="Stickerei";}
  else if(active==="dtf"){r=calcDtf();label="DTF";}
@@ -219,13 +200,12 @@ function render(){
  else{r=calcFlex();label="Flex";}
  $("method-status").textContent=label;
  if(r.error){$("result-content").innerHTML='<div class="notice error">'+r.error+'</div>';return;}
- const rows=[
-  ["Material-Einkauf netto",eur(r.material)],
-  ["Materialaufschlag ("+num("setting-markup")+" %)",eur(r.markup)],
-  [active==="stick"?"Arbeitskosten ("+eur(Math.max(50,num("setting-hourly")))+"/Std.)":"Veredelungspauschale",eur(r.work)],
-  ["Netto gesamt",eur(r.net)],
-  ["Umsatzsteuer",eur(r.vat)]
- ];
+ let rows;
+ if(r.stick){
+  rows=[["Preis je Motiv",eur(r.each)],["Stückzahl","× "+r.qty],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
+ }else{
+  rows=[["Material-Einkauf netto",eur(r.material)],["Materialaufschlag ("+num("setting-markup")+" %)",eur(r.markup)],["Veredelungspauschale",eur(r.flat)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
+ }
  let html='<div class="total"><div class="label">Verkaufspreis brutto</div><strong>'+eur(r.gross)+'</strong><small>'+eur(r.grossEach)+' brutto je Stück</small></div><div class="breakdown">';
  rows.forEach(row=>html+='<div class="line"><span>'+row[0]+'</span><strong>'+row[1]+'</strong></div>');
  html+='<div class="line grand"><span>Netto je Stück</span><strong>'+eur(r.netEach)+'</strong></div></div>';
@@ -234,22 +214,19 @@ function render(){
 }
 function setTab(tab){
  active=tab;
- document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("active",e.dataset.tab===tab));
- document.querySelectorAll(".method-panel").forEach(e=>e.classList.toggle("active",e.id==="panel-"+tab));
- render();
+ document.querySelectorAll(".tab").forEach(el=>el.classList.toggle("active",el.dataset.tab===tab));
+ document.querySelectorAll(".method-panel").forEach(el=>el.classList.toggle("active",el.id==="panel-"+tab));
+ show();
 }
-document.querySelectorAll(".tab").forEach(e=>e.addEventListener("click",()=>setTab(e.dataset.tab)));
-document.addEventListener("input",e=>{
- if(!e.target.matches("[data-save]"))return;
- save();render();
+document.querySelectorAll(".tab").forEach(el=>el.addEventListener("click",()=>setTab(el.dataset.tab)));
+document.addEventListener("input",el=>{
+ if(el.target.matches("[data-save]")){save();show();}
 });
-document.addEventListener("change",e=>{
- if(!e.target.matches("[data-save]"))return;
- if(e.target.id==="setting-hourly"&&num("setting-hourly")<50)e.target.value=50;
- save();render();
+document.addEventListener("change",el=>{
+ if(el.target.matches("[data-save]")){save();show();}
 });
 $("reset-button").addEventListener("click",()=>{try{localStorage.removeItem(KEY);}catch(e){}location.reload();});
-restore();render();
+restore();show();
 </script>
 </body>
 </html>
