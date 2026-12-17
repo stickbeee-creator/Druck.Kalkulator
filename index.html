@@ -90,11 +90,11 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 </div>
 <details class="settings card" open><summary>Allgemeine Einstellungen</summary><p class="sub">Gemeinsame Kalkulationswerte. Änderungen werden in diesem Browser gespeichert.</p><div class="settings-grid">
 <div class="field"><label for="setting-hourly">Mindest-Verrechnungssatz (€/Std.)</label><input id="setting-hourly" data-save type="number" min="50" step="1" value="50"><span class="hint">Nicht unter 50 € einstellbar.</span></div>
-<div class="field"><label for="setting-markup">Materialaufschlag (%)</label><input id="setting-markup" data-save type="number" min="0" max="500" step="1" value="0"><span class="hint">Prozentual auf Material und Lieferanteneinkauf.</span></div>
+<div class="field"><label for="setting-markup">Materialaufschlag (%)</label><input id="setting-markup" data-save type="number" min="0" max="500" step="1" value="100"><span class="hint">Prozentual auf Material und Lieferanteneinkauf.</span></div>
 <div class="field"><label for="setting-vat">Mehrwertsteuer (%)</label><input id="setting-vat" data-save type="number" min="0" max="100" step="1" value="19"></div>
 <div class="field"><label for="setting-flex-price">Einkaufspreis Flexfolie (€/m²)</label><input id="setting-flex-price" data-save type="number" min="0" step="0.01" value="0"></div>
 <div class="field"><label for="setting-flex-waste">Verschnitt Flexfolie (%)</label><input id="setting-flex-waste" data-save type="number" min="0" max="300" step="1" value="15"></div>
-</div><div class="notice">Der Materialaufschlag steht vorläufig auf 0 %, weil der gewünschte Prozentsatz noch nicht festgelegt ist. Bitte Einkaufspreis und Verschnitt der Flexfolie ebenfalls hinterlegen.</div></details>
+</div><div class="notice">Materialaufschlag: 100 % auf Material und Lieferanteneinkauf. Der Wert kann jederzeit angepasst werden. Einkaufspreis und Verschnitt der Flexfolie bitte ebenfalls hinterlegen.</div></details>
 </section>
 <aside class="card result" aria-live="polite"><div class="result-head"><h2>Ergebnis</h2><span class="status" id="method-status">Stickerei</span></div><div id="result-content"></div><div class="foot">Interne Kalkulation, kein verbindliches Angebot. Lieferantenpreise und Sonderkonditionen vor Angebotsabgabe mit der tatsächlichen Bestellung abgleichen.</div><button type="button" class="secondary" id="reset-button" style="width:100%;margin-top:14px">Eingaben zurücksetzen</button></aside></div>
 <p class="foot">Stick-Bee · Mindest-Verrechnungssatz 50,00 € je Produktionsstunde · Alle Berechnungen in EUR.</p>
