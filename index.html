@@ -45,7 +45,7 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 </div>
 
 <div class="method-panel" id="panel-dtf">
-<h2>DTF</h2><p class="sub">Lieferantenpreis aus deiner DTF-Pro-Logo-Tabelle, 100 % Materialaufschlag und 2,00 € Veredelungspauschale je Textil.</p>
+<h2>DTF</h2><p class="sub">Einheitliche Preisbasis für DTF, MSO und Flex: DTF-Preistabelle, Materialaufschlag und gemeinsame Veredelungspauschale je Textil.</p>
 <div class="form-grid">
 <div class="field"><label for="dtf-size">Transfergröße</label><select id="dtf-size" data-save><option value="A8">A8 · 5,2 × 7,4 cm</option><option value="A7" selected>A7 · 10,5 × 7,4 cm</option><option value="A6">A6 · 10,5 × 14,8 cm</option><option value="A5">A5 · 21 × 14,8 cm</option><option value="A4">A4 · 21 × 29,7 cm</option><option value="A3">A3 · 29,7 × 42 cm</option><option value="A2">A2 · 38 × 55 cm</option></select></div>
 <div class="field"><label for="dtf-qty">Stückzahl</label><input id="dtf-qty" data-save type="number" min="1" max="200" step="1" value="10"></div>
@@ -53,7 +53,7 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 </div>
 
 <div class="method-panel" id="panel-mso">
-<h2>MSO-Drucktransfer</h2><p class="sub">Preisberechnung wie DTF nach Motivgröße und Stückzahl. Die MSO-Zusatzoptionen werden auf den Transfer-Grundpreis aufgeschlagen.</p>
+<h2>MSO-Drucktransfer</h2><p class="sub">Gleiche Preisbasis wie DTF nach Motivgröße und Stückzahl. Die MSO-Zusatzoptionen bleiben zusätzlich erhalten.</p>
 <div class="form-grid">
 <div class="field"><label for="mso-type">MSO-Ausführung</label><select id="mso-type" data-save><option value="paper">MSO Papier</option><option value="polyester">MSO Polyester</option><option value="premium" selected>MSO Premium</option></select></div>
 <div class="field"><label for="mso-size">Transfergröße</label><select id="mso-size" data-save><option value="A8">A8 · 5,2 × 7,4 cm</option><option value="A7" selected>A7 · 10,5 × 7,4 cm</option><option value="A6">A6 · 10,5 × 14,8 cm</option><option value="A5">A5 · 21 × 14,8 cm</option><option value="A4">A4 · 21 × 29,7 cm</option><option value="A3">A3 · 29,7 × 42 cm</option><option value="A2">A2 · 38 × 55 cm</option></select></div>
@@ -69,14 +69,13 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 </div>
 
 <div class="method-panel" id="panel-flex">
-<h2>Klassischer Flextransfer</h2><p class="sub">Geplottete Flexfolie nach DIN-Motivgröße. Jede weitere Farbe erhöht den Materialpreis um 20 %.</p>
+<h2>Klassischer Flextransfer</h2><p class="sub">Gleiche Preisbasis wie DTF. Je Farbe werden 20 % auf den DTF-Grundpreis aufgeschlagen, maximal fünf Farben.</p>
 <div class="form-grid">
-<div class="field"><label for="flex-size">Motivgröße (DIN)</label><select id="flex-size" data-save><option value="A8">A8 · 5,2 × 7,4 cm</option><option value="A7" selected>A7 · 7,4 × 10,5 cm</option><option value="A6">A6 · 10,5 × 14,8 cm</option><option value="A5">A5 · 14,8 × 21 cm</option><option value="A4">A4 · 21 × 29,7 cm</option><option value="A3">A3 · 29,7 × 42 cm</option><option value="A2">A2 · 42 × 59,4 cm</option></select></div>
+<div class="field"><label for="flex-size">Transfergröße</label><select id="flex-size" data-save><option value="A8">A8 · 5,2 × 7,4 cm</option><option value="A7" selected>A7 · 10,5 × 7,4 cm</option><option value="A6">A6 · 10,5 × 14,8 cm</option><option value="A5">A5 · 21 × 14,8 cm</option><option value="A4">A4 · 21 × 29,7 cm</option><option value="A3">A3 · 29,7 × 42 cm</option><option value="A2">A2 · 38 × 55 cm</option></select></div>
 <div class="field"><label for="flex-qty">Stückzahl Textilien</label><input id="flex-qty" data-save type="number" min="1" step="1" value="10"></div>
-<div class="field"><label for="flex-colors">Farbanzahl je Motiv</label><input id="flex-colors" data-save type="number" min="1" max="10" step="1" value="1"></div>
-<div class="field"><label for="flex-type">Folienart</label><select id="flex-type" data-save><option value="10">Standardfarbe · Basis 10,00 € je 100 × 45 cm</option><option value="15">Sonderfarbe / Reflektor · Basis 15,00 € je 100 × 45 cm</option></select></div>
+<div class="field"><label for="flex-colors">Farbanzahl je Motiv (max. 5)</label><input id="flex-colors" data-save type="number" min="1" max="5" step="1" value="1"></div>
 </div>
-<div class="source">Der Materialpreis wird anteilig nach der DIN-Motivfläche im Verhältnis zum 100 × 45 cm-Bogen berechnet. Jede weitere Farbe erhöht diesen Materialpreis um 20 %. Die 2,00 € Veredelungspauschale je Textil bleibt bestehen.</div>
+<div class="source">Preisgrundlage ist der DTF-Tabellenpreis für dieselbe Größe und Stückzahl. Je gewählter Farbe kommen 20 % hinzu (1 Farbe = +20 %, 5 Farben = +100 %). Materialbogen- und Folienartkosten entfallen. Die gemeinsame Veredelungspauschale gilt wie bei DTF.</div>
 </div>
 
 <details class="settings card">
@@ -86,9 +85,7 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 <div class="field"><label for="setting-markup">Materialaufschlag (%)</label><input id="setting-markup" data-save type="number" min="0" max="500" step="1" value="100"></div>
 <div class="field"><label for="setting-vat">Mehrwertsteuer (%)</label><input id="setting-vat" data-save type="number" min="0" max="100" step="1" value="19"></div>
 <div class="section-title">Veredelungspauschale je Textil</div>
-<div class="field"><label for="setting-dtf-flat">DTF-Pauschale netto (€)</label><input id="setting-dtf-flat" data-save type="number" min="0" step="0.01" value="2"></div>
-<div class="field"><label for="setting-mso-flat">MSO-Pauschale netto (€)</label><input id="setting-mso-flat" data-save type="number" min="0" step="0.01" value="2"></div>
-<div class="field"><label for="setting-flex-flat">Flex-Pauschale netto (€)</label><input id="setting-flex-flat" data-save type="number" min="0" step="0.01" value="2"></div>
+<div class="field"><label for="setting-dtf-flat">Gemeinsame Pauschale DTF / MSO / Flex je Textil netto (€)</label><input id="setting-dtf-flat" data-save type="number" min="0" step="0.01" value="2"></div>
 </div>
 </details>
 </section>
@@ -99,7 +96,7 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 <button type="button" class="secondary" id="reset-button" style="width:100%;margin-top:14px">Eingaben zurücksetzen</button>
 </aside>
 </div>
-<p class="foot">Stick-Bee · Materialaufschlag standardmäßig 100 % · Veredelungspauschale DTF / MSO / Flex standardmäßig 2,00 € je Textil.</p>
+<p class="foot">Stick-Bee · Einheitlicher Materialaufschlag 100 % · Gemeinsame Veredelungspauschale DTF / MSO / Flex standardmäßig 2,00 € je Textil.</p>
 </main>
 <script>
 "use strict";
@@ -133,8 +130,6 @@ function restore(){
   if(state[el.id]!==undefined){if(el.type==="checkbox")el.checked=!!state[el.id];else el.value=state[el.id];}
  });
  if(!$("setting-dtf-flat").value)$("setting-dtf-flat").value=2;
- if(!$("setting-mso-flat").value)$("setting-mso-flat").value=2;
- if(!$("setting-flex-flat").value)$("setting-flex-flat").value=2;
 }
 function dtfTotal(size,quantity){
  const prices=DTF[size];if(quantity>200)return null;
@@ -161,7 +156,7 @@ function calcStick(){
  if(stitches<=0)return {error:"Bitte die Stichzahl je Motiv eintragen."};
  const setup=30;
  const handlingEach=3;
- const rate=q<=5?2.40:q<=19?2.05:q<=49?1.80:q<=99?1.60:1.40;
+ const rate=q<=5?1.50:q<=19?1.35:q<=49?1.20:q<=99?1.10:1.00;
  const stitchEach=(stitches/1000)*rate;
  const handling=handlingEach*q;
  const stitchTotal=stitchEach*q;
@@ -186,23 +181,22 @@ function calcMso(){
  const optionCost=estimate.total*percentages/100;
  const fileCost=$("mso-file").checked?9.5:0;
  const material=estimate.total+optionCost+fileCost;
- const flat=num("setting-mso-flat")*q;
- let warning="MSO-Grundpreis nach derselben Größen- und Mengenstaffel wie DTF kalkuliert; ausgewählte MSO-Optionen zusätzlich. Das ist eine interne Preisregel, kein tatsächlicher MSO-Bogen-Einkaufspreis.";
+ const flat=num("setting-dtf-flat")*q;
+ let warning="Einheitliche DTF-Preisgrundlage; die gewählten MSO-Zusatzoptionen werden zusätzlich berechnet. Die DTF-Preistabelle dient als interne Kalkulationsbasis.";
  if(estimate.interpolated)warning+=" Zwischenmengen werden linear geschätzt.";
- if(num("setting-mso-flat")===0)warning+=" Die MSO-Pauschale steht auf 0 €.";
+ if(num("setting-dtf-flat")===0)warning+=" Die gemeinsame Veredelungspauschale steht auf 0 €.";
  return result(material,flat,q,warning);
 }
 function calcFlex(){
- const q=count("flex-qty"),colors=Math.max(1,Math.floor(num("flex-colors")));
- const size=$("flex-size").value,baseSheetPrice=Number($("flex-type").value);
- const dims={A8:[5.2,7.4],A7:[7.4,10.5],A6:[10.5,14.8],A5:[14.8,21],A4:[21,29.7],A3:[29.7,42],A2:[42,59.4]};
- const [w,h]=dims[size];
- const area=w*h;
- const baseMaterial=baseSheetPrice*(area/(100*45))*q;
- const colorSurcharge=baseMaterial*(colors-1)*0.20;
- const material=baseMaterial+colorSurcharge;
- const flat=q*num("setting-flex-flat");
- const warning="Materialbasis: "+size+" ("+w+" × "+h+" cm), anteilig aus dem 100 × 45 cm-Bogen. "+colors+" Farbe(n): "+(colors-1)*20+" % Farbaufpreis auf das Material. Die 2,00 € Veredelungspauschale je Textil bleibt zusätzlich.";
+ const q=count("flex-qty"),colors=Math.min(5,Math.max(1,Math.floor(num("flex-colors"))));
+ const estimate=dtfTotal($("flex-size").value,q);
+ if(!estimate)return {error:"Die DTF-Preisgrundlage reicht bis 200 Transfers. Bitte die Menge aufteilen oder separat kalkulieren."};
+ const colorSurcharge=estimate.total*(colors*0.20);
+ const material=estimate.total+colorSurcharge;
+ const flat=q*num("setting-dtf-flat");
+ let warning="Einheitliche DTF-Preisgrundlage für "+$("flex-size").value+" und "+q+" Stück. Farbaufpreis: "+colors+" × 20 % = "+(colors*20)+" % auf den DTF-Grundpreis. Kein separater Folien-/Materialbogenpreis.";
+ if(estimate.interpolated)warning+=" Zwischenmengen werden linear geschätzt.";
+ if(num("setting-dtf-flat")===0)warning+=" Die gemeinsame Veredelungspauschale steht auf 0 €.";
  return result(material,flat,q,warning);
 }
 function show(){
