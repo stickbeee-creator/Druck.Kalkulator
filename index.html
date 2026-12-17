@@ -163,9 +163,10 @@ function calcStick(){
  const timeEnabled=$("stick-time-enabled").checked;
  const hours=num("stick-hours");
  const timeCost=timeEnabled?round(hours*num("setting-hourly-rate")):0;
- const total=round(fileFee+stitchTotal+timeCost),vat=round(total*num("setting-vat")/100);
+ const appliedLabor=timeEnabled?Math.max(stitchTotal,timeCost):stitchTotal;
+ const total=round(fileFee+appliedLabor),vat=round(total*num("setting-vat")/100);
  const fileLabel=$("stick-file").selectedOptions[0].textContent;
- return {stick:true,fileFee,fileLabel,stitchTotal,timeEnabled,hours,timeCost,hourlyRate:num("setting-hourly-rate"),rate,stitchEach,qty:q,net:total,vat,gross:round(total+vat),netEach:round(total/q),grossEach:round((total/q)*(1+num("setting-vat")/100)),warning:"Stickdatei: "+fileLabel+" (einmalig). Stichpreis je Textil nach Auflagenstaffel: "+rate.toFixed(2).replace(".",",")+" € je 1.000 Stiche. Keine Handling- oder Einrichtungspauschale und kein Materialaufschlag."};
+ return {stick:true,fileFee,fileLabel,stitchTotal,timeEnabled,hours,timeCost,appliedLabor,priceBasis:timeEnabled?(timeCost>stitchTotal?"time":"stitches"):"stitches",hourlyRate:num("setting-hourly-rate"),rate,stitchEach,qty:q,net:total,vat,gross:round(total+vat),netEach:round(total/q),grossEach:round((total/q)*(1+num("setting-vat")/100)),warning:"Die Stickleistung wird aus Stichpreis und Zeitwert verglichen. Berechnet wird automatisch nur der höhere Betrag; keine Addition beider Werte. Stickdatei einmalig, kein Handling und kein Materialaufschlag."};
 }
 function calcDtf(){
  const q=count("dtf-qty"),estimate=dtfTotal($("dtf-size").value,q);
@@ -210,9 +211,9 @@ function show(){
  if(r.error){$("result-content").innerHTML='<div class="notice error">'+r.error+'</div>';return;}
  let rows;
  if(r.stick){
-  rows=[["Stickdatei (einmalig)",eur(r.fileFee)],["Stichleistung ("+r.qty+" × "+eur(r.stitchEach)+")",eur(r.stitchTotal)]];
-  if(r.timeEnabled)rows.push(["Zeitaufwand ("+r.hours+" Std. × "+eur(r.hourlyRate)+")",eur(r.timeCost)]);
-  rows.push(["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]);
+  rows=[["Stickdatei (einmalig)",eur(r.fileFee)],["Stichpreis-Kalkulation",eur(r.stitchTotal)]];
+  if(r.timeEnabled)rows.push(["Zeitwert ("+r.hours+" Std. × "+eur(r.hourlyRate)+")",eur(r.timeCost)]);
+  rows.push(["Berechnete Stickleistung (höherer Wert)",eur(r.appliedLabor)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]);
  }else{
   const baseLabel=active==="flex"?"DTF-Grundpreis inkl. Farbaufschlag":active==="mso"?"DTF-Grundpreis inkl. MSO-Optionen":"Material-Einkauf netto";
   rows=[[baseLabel,eur(r.material)],["Materialaufschlag ("+num("setting-markup")+" %)",eur(r.markup)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
