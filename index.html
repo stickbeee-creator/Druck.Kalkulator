@@ -42,7 +42,7 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 <div class="field"><label for="stick-qty">Stückzahl / Motive</label><input id="stick-qty" data-save type="number" min="1" step="1" value="10"></div>
 <div class="field"><label for="stick-stitches">Stiche je Motiv</label><input id="stick-stitches" data-save type="number" min="1" step="100" placeholder="z. B. 12.000"></div>
 <div class="field full"><label for="stick-file">Stickdatei / Digitalisierung</label><select id="stick-file" data-save><option value="0">Vorhandene Stickdatei · 0,00 €</option><option value="25">Einfach · 25,00 €</option><option value="50" selected>Mittel · 50,00 €</option><option value="75">Schwer · 75,00 €</option></select><span class="hint">Einmalige Pauschale je neu zu erstellender Stickdatei.</span></div>
-<div class="field full"><label class="checkline"><input id="stick-time-enabled" data-save type="checkbox"> Zeitaufwand zusätzlich berechnen</label><span class="hint">Berechnet die beaufsichtigte Maschinenlaufzeit zusätzlich zur Stichkalkulation.</span></div>
+<div class="field full"><label class="checkline"><input id="stick-time-enabled" data-save type="checkbox"> Zeitaufwand als Mindestpreis berücksichtigen</label><span class="hint">Der Kalkulator vergleicht Stichpreis und beaufsichtigte Maschinenlaufzeit. Berechnet wird nur der höhere Wert – keine Doppelberechnung.</span></div>
 <div class="field full"><label for="stick-hours">Zeitaufwand / Maschinenlaufzeit (Stunden)</label><input id="stick-hours" data-save type="number" min="0" step="0.25" value="0"></div>
 </div>
 </div>
@@ -87,6 +87,8 @@ details.settings{margin-top:16px}.settings summary{font-weight:800;cursor:pointe
 <div class="settings-grid">
 <div class="field"><label for="setting-markup">Materialaufschlag (%)</label><input id="setting-markup" data-save type="number" min="0" max="500" step="1" value="100"></div>
 <div class="field"><label for="setting-vat">Mehrwertsteuer (%)</label><input id="setting-vat" data-save type="number" min="0" max="100" step="1" value="19"></div>
+<div class="section-title">Veredelungspauschale DTF / MSO / Flex</div>
+<div class="field full"><label for="setting-press-fee">Pauschale je Textil netto (€)</label><input id="setting-press-fee" data-save type="number" min="0" step="0.50" value="2"></div>
 <div class="section-title">Zeitaufwand Stickerei</div>
 <div class="field"><label for="setting-hourly-rate">Stundensatz netto (€)</label><input id="setting-hourly-rate" data-save type="number" min="0" step="1" value="50"></div>
 
@@ -173,7 +175,7 @@ function calcDtf(){
  if(!estimate)return {error:"Die DTF-Preistabelle reicht bis 200 Transfers. Für größere Mengen bitte die Menge aufteilen oder vorab separat kalkulieren."};
  let warning="Einkaufsschätzung aus deiner Transfertpress-DTF-PDF; Rabatte und Versandkosten sind nicht enthalten.";
  if(estimate.interpolated)warning+=" Zwischenmengen werden linear zwischen den Tabellenstaffeln geschätzt.";
- return result(estimate.total,2*q,q,warning);
+ return result(estimate.total,num("setting-press-fee")*q,q,warning);
 }
 function calcMso(){
  const q=count("mso-qty"),type=$("mso-type").value,paper=type==="paper";
@@ -185,7 +187,7 @@ function calcMso(){
  const optionCost=estimate.total*percentages/100;
  const fileCost=$("mso-file").checked?9.5:0;
  const material=estimate.total+optionCost+fileCost;
- const flat=2*q;
+ const flat=num("setting-press-fee")*q;
  let warning="Einheitliche DTF-Preisgrundlage; die gewählten MSO-Zusatzoptionen werden zusätzlich berechnet. Die DTF-Preistabelle dient als interne Kalkulationsbasis.";
  if(estimate.interpolated)warning+=" Zwischenmengen werden linear geschätzt.";
  return result(material,flat,q,warning);
@@ -196,7 +198,7 @@ function calcFlex(){
  if(!estimate)return {error:"Die DTF-Preisgrundlage reicht bis 200 Transfers. Bitte die Menge aufteilen oder separat kalkulieren."};
  const colorSurcharge=estimate.total*(colors*0.20);
  const material=estimate.total+colorSurcharge;
- const flat=2*q;
+ const flat=num("setting-press-fee")*q;
  let warning="Einheitliche DTF-Preisgrundlage für "+$("flex-size").value+" und "+q+" Stück. Farbaufpreis: "+colors+" × 20 % = "+(colors*20)+" % auf den DTF-Grundpreis. Kein separater Folien-/Materialbogenpreis.";
  if(estimate.interpolated)warning+=" Zwischenmengen werden linear geschätzt.";
  return result(material,flat,q,warning);
@@ -216,7 +218,7 @@ function show(){
   rows.push(["Berechnete Stickleistung (höherer Wert)",eur(r.appliedLabor)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]);
  }else{
   const baseLabel=active==="flex"?"DTF-Grundpreis inkl. Farbaufschlag":active==="mso"?"DTF-Grundpreis inkl. MSO-Optionen":"Material-Einkauf netto";
-  rows=[[baseLabel,eur(r.material)],["Materialaufschlag ("+num("setting-markup")+" %)",eur(r.markup)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
+  rows=[[baseLabel,eur(r.material)],["Materialaufschlag ("+num("setting-markup")+" %)",eur(r.markup)],["Veredelungspauschale ("+r.qty+" × "+eur(num("setting-press-fee"))+")",eur(r.flat)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
  }
  let html='<div class="total"><div class="label">Verkaufspreis brutto</div><strong>'+eur(r.gross)+'</strong><small>'+eur(r.grossEach)+' brutto je Stück</small></div><div class="breakdown">';
  rows.forEach(row=>html+='<div class="line"><span>'+row[0]+'</span><strong>'+row[1]+'</strong></div>');
