@@ -213,9 +213,14 @@ function show(){
  if(r.error){$("result-content").innerHTML='<div class="notice error">'+r.error+'</div>';return;}
  let rows;
  if(r.stick){
-  rows=[["Stickdatei (einmalig)",eur(r.fileFee)],["Stichpreis-Kalkulation",eur(r.stitchTotal)]];
-  if(r.timeEnabled)rows.push(["Zeitwert ("+r.hours+" Std. × "+eur(r.hourlyRate)+")",eur(r.timeCost)]);
-  rows.push(["Berechnete Stickleistung (höherer Wert)",eur(r.appliedLabor)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]);
+  rows=[["Stickdatei (einmalig)",eur(r.fileFee)]];
+  if(r.timeEnabled){
+   rows.push(["Vergleich: Stichpreis (nicht addiert)",eur(r.stitchTotal)],["Vergleich: Zeitwert (nicht addiert)",eur(r.timeCost)]);
+   rows.push(["Berechnet wird ausschließlich: "+(r.priceBasis==="time"?"Zeitwert":"Stichpreis"),eur(r.appliedLabor)]);
+  }else{
+   rows.push(["Berechneter Stichpreis",eur(r.appliedLabor)]);
+  }
+  rows.push(["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]);
  }else{
   const baseLabel=active==="flex"?"DTF-Grundpreis inkl. Farbaufschlag":active==="mso"?"DTF-Grundpreis inkl. MSO-Optionen":"Material-Einkauf netto";
   rows=[[baseLabel,eur(r.material)],["Materialaufschlag ("+num("setting-markup")+" %)",eur(r.markup)],["Veredelungspauschale ("+r.qty+" × "+eur(num("setting-press-fee"))+")",eur(r.flat)],["Netto gesamt",eur(r.net)],["Umsatzsteuer",eur(r.vat)]];
